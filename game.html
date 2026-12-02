@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>STAR DODGE — built from one prompt</title>
+<style>body{margin:0;background:#0b0e1a;display:grid;place-items:center;height:100vh;font-family:system-ui}canvas{background:#11162b;border-radius:12px}</style>
+</head><body>
+<canvas id="c" width="640" height="400"></canvas>
+<script>
+const ctx=c.getContext('2d');let x=300,score=0,t=0,over=false;
+const items=[];
+addEventListener('keydown',e=>{if(e.key==='ArrowLeft')x-=24;if(e.key==='ArrowRight')x+=24;x=Math.max(20,Math.min(620,x))});
+function spawn(){items.push({x:Math.random()*620+10,y:-20,s:2+Math.random()*3,star:Math.random()<0.35})}
+function loop(){t++;if(t%22===0)spawn();ctx.clearRect(0,0,640,400);
+ ctx.fillStyle='#ffd94d';ctx.font='28px sans-serif';ctx.fillText('★',x-10,378);
+ ctx.fillStyle='#fff';ctx.font='16px monospace';ctx.fillText('SCORE '+score,12,24);
+ for(const it of items){it.y+=it.s;ctx.fillStyle=it.star?'#ffe066':'#ff5470';
+  ctx.beginPath();ctx.arc(it.x,it.y,it.star?8:11,0,7);ctx.fill();
+  if(it.y>360&&Math.abs(it.x-x)<26){it.y=999;if(it.star)score+=10;else over=true}}
+ items.splice(0,items.length, ...items.filter(i=>i.y<420));
+ if(over){ctx.fillStyle='#fff';ctx.font='bold 32px sans-serif';ctx.fillText('GAME OVER — SCORE '+score,110,200);return}
+ requestAnimationFrame(loop)}loop();
+</script></body></html>
